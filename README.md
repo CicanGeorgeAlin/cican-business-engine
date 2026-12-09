@@ -47,3 +47,4 @@ SEE BUSINESS DIFFERENTLY.
 ## Sales and pilot delivery
 
 The practical customer acquisition, discovery, demonstration, pilot measurement and privacy checklist is in [SALES-AND-PILOT-PLAYBOOK.md](SALES-AND-PILOT-PLAYBOOK.md).
+- Blank prospect pipeline tracker: [prospect-tracker-template.csv](prospect-tracker-template.csv). Keep it private and do not store customer personal data in the public repository.
