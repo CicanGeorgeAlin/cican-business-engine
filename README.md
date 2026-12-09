@@ -43,3 +43,7 @@ Open `index.html` in a browser. No build step or package installation is require
 
 CICAN BUSINESS ENGINE  
 SEE BUSINESS DIFFERENTLY.
+
+## Sales and pilot delivery
+
+The practical customer acquisition, discovery, demonstration, pilot measurement and privacy checklist is in [SALES-AND-PILOT-PLAYBOOK.md](SALES-AND-PILOT-PLAYBOOK.md).
