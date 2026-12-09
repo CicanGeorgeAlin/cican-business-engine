@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Explore a fictional plumbing and heating enquiry workflow in the CICAN LEAD ENGINE demonstration.">
+  <title>Trade Workflow Demo — CICAN LEAD ENGINE</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root{color-scheme:dark;--bg:#08090b;--panel:#111318;--panel2:#171a20;--line:#292d35;--muted:#a3a9b5;--white:#f7f8fa;--accent:#d9ff65;--blue:#8eb8ff;--radius:18px}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d2634 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(calc(100% - 32px),1080px);margin:auto}
+    header{padding:22px 0;border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:900;letter-spacing:.13em}.brand span{color:var(--accent)}.back{color:var(--muted);font-size:13px}
+    main{padding:38px 0 64px}.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:800;color:var(--accent)}h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.04em;margin:12px 0}h2{font-size:19px;margin:0 0 8px}p{color:var(--muted);margin:7px 0}.intro{max-width:720px;margin-bottom:26px}
+    .notice{border:1px solid #5a613b;background:#171b11;color:#e8f4c5;padding:12px 14px;border-radius:12px;font-size:13px;margin:18px 0 24px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel,.lead{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:16px}.stat strong{font-size:27px;display:block}.stat span{font-size:12px;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:16px;align-items:start}.panel{padding:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.pill{font-size:11px;color:var(--accent);border:1px solid #48552c;padding:4px 8px;border-radius:30px}
+    .leads{display:grid;gap:10px}.lead{padding:14px;background:var(--panel2);border-radius:13px}.lead-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.lead h3{font-size:15px;margin:0}.lead p{font-size:12px}.lead label{font-size:11px;color:var(--muted);display:block;margin-top:12px}.lead select,form select,form input,form textarea{width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0b0d11;color:var(--white);font:inherit}.lead select{max-width:190px}
+    form{display:grid;gap:11px}form label{font-size:12px;color:var(--muted)}button{border:0;border-radius:11px;padding:11px 15px;background:var(--accent);color:#111;font-weight:850;cursor:pointer}button.secondary{background:#242933;color:var(--white);border:1px solid var(--line)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .result{display:none;margin-top:14px;padding:13px;border:1px solid #48552c;border-radius:12px;background:#151a10}.result.show{display:block}.result strong{color:var(--accent)}.small{font-size:11px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.bar{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">CICAN <span>LEAD ENGINE</span></a><a class="back" href="index.html">← Back to overview</a></div></header>
+<main class="wrap">
+  <div class="eyebrow">INTERACTIVE TRADE DEMONSTRATION</div>
+  <h1>From plumbing enquiry to next action.</h1>
+  <p class="intro">A small example of how a plumbing and heating business could organise incoming job requests, prioritise follow-up and keep track of quotes. Try changing the sample enquiry statuses or adding a fictional enquiry.</p>
+  <div class="notice"><strong>Demonstration only:</strong> all records are fictional and stay in this page's memory while it is open. Nothing is sent, saved to a server, emailed, or shared. Do not enter real customer names, phone numbers, addresses or other personal data.</div>
+  <section class="stats" aria-label="Sample pipeline summary">
+    <div class="stat"><strong id="countAll">0</strong><span>Sample enquiries</span></div>
+    <div class="stat"><strong id="countNew">0</strong><span>Need first response</span></div>
+    <div class="stat"><strong id="countQuotes">0</strong><span>Quote stage</span></div>
+    <div class="stat"><strong id="countWon">0</strong><span>Marked as won</span></div>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><div class="eyebrow">EXAMPLE PIPELINE</div><h2>Enquiries to follow up</h2></div><span class="pill">Fictional data</span></div>
+      <div id="leads" class="leads" aria-live="polite"></div>
+      <div class="actions"><button id="reset" class="secondary" type="button">Reset sample</button></div>
+    </section>
+    <aside class="panel">
+      <div class="eyebrow">ADD A SAMPLE</div><h2>Simulate a new job request</h2>
+      <form id="newLead">
+        <label>Service type
+          <select id="service" required><option value="Boiler service">Boiler service</option><option value="Heating breakdown">Heating breakdown</option><option value="Leak repair">Leak repair</option><option value="Boiler installation">Boiler installation</option><option value="Heat-pump enquiry">Heat-pump enquiry</option></select>
+        </label>
+        <label>Area (fictional or broad area only)<input id="area" maxlength="60" placeholder="e.g. North Kildare" required></label>
+        <label>Urgency
+          <select id="urgency"><option>Routine</option><option>Within 48 hours</option><option>Urgent — confirm availability</option></select>
+        </label>
+        <label>Next action
+          <select id="next"><option>Review and call back</option><option>Arrange site visit</option><option>Prepare estimate</option></select>
+        </label>
+        <button type="submit">Add fictional enquiry</button>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+      <p class="small">Urgency is a customer-provided request, not a safety assessment. The business must assess emergencies and advise customers appropriately.</p>
+    </aside>
+  </div>
+  <section class="panel" style="margin-top:16px">
+    <div class="eyebrow">WHAT A REAL DEPLOYMENT WOULD REQUIRE</div>
+    <h2>Useful workflow, proper foundations.</h2>
+    <p>A live version would need a secure backend, authorised staff access, data minimisation, a defined retention policy, privacy information, backups and tested delivery channels. Those capabilities are not connected in this demo and must be scoped before real enquiries are processed.</p>
+  </section>
+</main>
+<footer><div class="wrap">CICAN BUSINESS ENGINE · SEE BUSINESS DIFFERENTLY.</div></footer>
+<script>
+  const initial = [
+    {id:1,service:"Boiler service",area:"Maynooth",urgency:"Routine",next:"Confirm preferred appointment",status:"New"},
+    {id:2,service:"Heating breakdown",area:"Leixlip",urgency:"Urgent — confirm availability",next:"Review and call back",status:"Contacted"},
+    {id:3,service:"Boiler installation",area:"Celbridge",urgency:"Within 48 hours",next:"Prepare estimate",status:"Quote sent"}
+  ];
+  let leads = initial.map(x=>({...x}));
+  const statuses=["New","Contacted","Quote sent","Won","Closed"];
+  const $=id=>document.getElementById(id);
+  function render(){
+    $("leads").replaceChildren();
+    leads.forEach(lead=>{
+      const card=document.createElement("article");card.className="lead";
+      const top=document.createElement("div");top.className="lead-top";
+      const info=document.createElement("div");const title=document.createElement("h3");title.textContent=lead.service;const meta=document.createElement("p");meta.textContent=lead.area+" · "+lead.urgency;info.append(title,meta);
+      const tag=document.createElement("span");tag.className="pill";tag.textContent=lead.status;top.append(info,tag);
+      const next=document.createElement("p");next.textContent="Next action: "+lead.next;
+      const label=document.createElement("label");label.textContent="Update pipeline status";
+      const select=document.createElement("select");select.setAttribute("aria-label","Status for "+lead.service+" in "+lead.area);
+      statuses.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;o.selected=s===lead.status;select.append(o)});
+      select.addEventListener("change",()=>{lead.status=select.value;render()});
+      label.append(select);card.append(top,next,label);$("leads").append(card);
+    });
+    $("countAll").textContent=leads.length;
+    $("countNew").textContent=leads.filter(x=>x.status==="New").length;
+    $("countQuotes").textContent=leads.filter(x=>x.status==="Quote sent").length;
+    $("countWon").textContent=leads.filter(x=>x.status==="Won").length;
+  }
+  $("newLead").addEventListener("submit",event=>{
+    event.preventDefault();
+    const area=$("area").value.trim();if(!area)return;
+    const lead={id:Date.now(),service:$("service").value,area,urgency:$("urgency").value,next:$("next").value,status:"New"};
+    leads.unshift(lead);render();$("result").classList.add("show");$("result").textContent="Fictional enquiry added. It appears at the top of the sample pipeline with status New.";
+    $("newLead").reset();$("leads").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+  });
+  $("reset").addEventListener("click",()=>{leads=initial.map(x=>({...x}));$("result").classList.remove("show");render()});
+  render();
+</script>
+</body>
+</html>
