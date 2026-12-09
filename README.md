@@ -55,3 +55,7 @@ The practical customer acquisition, discovery, demonstration, pilot measurement 
 Open [trade-demo.html](trade-demo.html) for a plumbing and heating example. It uses fictional sample enquiries and an in-memory pipeline so visitors can try status changes and add sample records. It does not persist or transmit information and must not be used with real customer data.
 
 Before a real deployment, review the Irish Data Protection Commission's [SME guidance](https://www.dataprotection.ie/en/dpc-guidance/guidance-for-smes), [data security guidance](https://www.dataprotection.ie/en/organisations/know-your-obligations/data-security-guidance), and [storage limitation guidance](https://www.dataprotection.ie/en/faqs/responsibilities-data-controllers/how-long-should-personal-data-be-held-meet-obligations-imposed-gdpr). This project is not represented as GDPR-certified or legally compliant by virtue of this checklist.
+
+## Backend architecture (design stage)
+
+The planned secure backend, tenant/role model, API contract, release gates and draft PostgreSQL schema are documented in [backend/ARCHITECTURE.md](backend/ARCHITECTURE.md) and [backend/schema.postgres.sql](backend/schema.postgres.sql). These are design artifacts only: no backend is deployed, no authentication/database is connected, and real customer enquiries must not be entered into the current demo.
