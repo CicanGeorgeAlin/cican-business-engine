@@ -48,3 +48,4 @@ SEE BUSINESS DIFFERENTLY.
 
 The practical customer acquisition, discovery, demonstration, pilot measurement and privacy checklist is in [SALES-AND-PILOT-PLAYBOOK.md](SALES-AND-PILOT-PLAYBOOK.md).
 - Blank prospect pipeline tracker: [prospect-tracker-template.csv](prospect-tracker-template.csv). Keep it private and do not store customer personal data in the public repository.
+- Maynooth prospect mini-audits: [prospecting/MAYNOOTH-MINI-AUDITS.md](prospecting/MAYNOOTH-MINI-AUDITS.md). These are public-source observations only, not verified claims about internal business processes.
