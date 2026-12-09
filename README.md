@@ -59,3 +59,4 @@ Before a real deployment, review the Irish Data Protection Commission's [SME gui
 ## Backend architecture (design stage)
 
 The planned secure backend, tenant/role model, API contract, release gates and draft PostgreSQL schema are documented in [backend/ARCHITECTURE.md](backend/ARCHITECTURE.md) and [backend/schema.postgres.sql](backend/schema.postgres.sql). These are design artifacts only: no backend is deployed, no authentication/database is connected, and real customer enquiries must not be entered into the current demo.
+- Backend provider evaluation: [backend/PROVIDER-EVALUATION.md](backend/PROVIDER-EVALUATION.md). Supabase is the recommended candidate for an Ireland-region sandbox; no account or paid service has been created.
