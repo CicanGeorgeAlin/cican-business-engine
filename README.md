@@ -62,3 +62,4 @@ The planned secure backend, tenant/role model, API contract, release gates and d
 - Backend provider evaluation: [backend/PROVIDER-EVALUATION.md](backend/PROVIDER-EVALUATION.md). Supabase is the recommended candidate for an Ireland-region sandbox; no account or paid service has been created.
 
 - Initial Supabase migration: [backend/001_initial_supabase.sql](backend/001_initial_supabase.sql). Creates tenant-scoped tables, RLS policies and append-only lead activity events. It does not create an owner account or tenant; provisioning must be performed by a trusted server-side process.
+- Security hardening migration: [backend/002_protect_lead_event_history.sql](backend/002_protect_lead_event_history.sql). Removes direct authenticated inserts into the activity log so clients cannot forge events; apply after migration 001 and verify trigger writes before production.
